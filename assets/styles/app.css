@@ -1,3 +1,16 @@
-body {
-    background-color: skyblue;
-}
+@import url('base.css');
+
+@import url('components/animations.css');
+@import url('components/buttons.css');
+
+@import url('components/layout/navigation.css');
+@import url('components/layout/footer.css');
+
+@import url('sections/hero.css');
+@import url('sections/properties.css');
+@import url('sections/showcase.css');
+@import url('sections/maps.css');
+
+@import url('sections/contact.css');
+
+@import url('pages/error404.css');
