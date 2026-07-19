@@ -25,8 +25,8 @@ export class ViewerScene {
         this.#scene.background = environment.background;
         this.#scene.environmentIntensity = environment.intensity;
 
-        this.add(environment.sun);
-        this.add(environment.sunHelper)
+        this.#scene.add(environment.sun);
+        this.#scene.add(environment.sunHelper)
     }
 
     /**
@@ -34,7 +34,8 @@ export class ViewerScene {
      * @param {Object} object
      */
     add(object) {
-        this.#scene.add(object);
+        console.log(object.instance);
+        this.#scene.add(object.instance);
     }
 
     /**
@@ -42,6 +43,6 @@ export class ViewerScene {
      * @param {Object} object
      */
     remove(object) {
-        this.#scene.remove(object);
+        this.#scene.remove(object.instance);
     }
 }

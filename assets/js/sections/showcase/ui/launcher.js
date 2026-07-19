@@ -1,4 +1,4 @@
-(async function () {
+(function () {
     /**
      * @typedef {Object} I18n
      * @property {Object} validation
@@ -23,12 +23,6 @@
     const showcaseBadge = document.querySelector('.showcase__badge');
     const showcaseUI = document.querySelector('.showcase__ui');
 
-    if (!launch3d || !stage || !showcaseBadge || !showcaseUI) {
-        console.error('Required 3D showcase elements were not found.');
-
-        return;
-    }
-
     if ('function' !== typeof window.initThreeJsShowcase) {
         console.error('Three.js showcase initializer was not found.');
 
@@ -37,12 +31,12 @@
 
     /** @type {ViewerModeType} */
     const initialMode = 'realistic';
-    const viewerPromise = (
+    const promise3D = (
         async () => {
-            const viewer = await window.initThreeJsShowcase(container);
-            await viewer.initialize(initialMode);
+            const controller3D = await window.initThreeJsShowcase(container);
+            await controller3D.initialize(initialMode);
 
-            return viewer;
+            return controller3D;
         }
     )();
 
@@ -63,9 +57,8 @@
 
         try {
             launch3d.innerHTML = `<span class="showcase__btn-dot"></span>${i18n.showcase.loading}`;
-            const viewer = await viewerPromise;
-            // viewer.debug();
-            console.log('Viewer ready:', viewer);
+            const controller3D = await promise3D;
+            await controller3D.switchMode('realistic');
 
             launch3d.innerHTML = i18n.showcase.ready;
 

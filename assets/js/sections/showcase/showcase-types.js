@@ -177,3 +177,46 @@
  * @property {number} y
  * @property {number} z
  */
+
+/**
+ * @typedef {Object3D} Object3D
+ */
+
+/**
+ * @typedef {Object3D} ViewerModelInstance
+ */
+
+/**
+ * @typedef {ThreeJsModelBoundsCalculator} ModelBounds
+ *
+ * @property {Vector3D} center
+ * @property {Vector3D} size
+ * @property {Vector3D} min
+ * @property {Vector3D} max
+ */
+
+/**
+ * @callback CreateViewerModel
+ *
+ * @param {ViewerModelInstance} model
+ *
+ * @returns {ViewerModel}
+ */
+
+/**
+ * @typedef {Object} ViewportDimensions
+ * @property {number} width
+ * @property {number} height
+ * @property {number} aspectRatio
+ * @property {number} pixelRatio
+ */
+
+/**
+ * @typedef {BrowserAnimationScheduler} AnimationScheduler
+ */
+
+/**
+ * @callback AnimationFrameCallback
+ * @param {DOMHighResTimeStamp} timestamp
+ * @returns {void}
+ */

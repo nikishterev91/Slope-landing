@@ -1,4 +1,4 @@
-import { ViewerMode } from "../viewer/ViewerMode";
+import { ViewerMode } from "./ViewerMode";
 
 
 /**

@@ -1,4 +1,7 @@
 export class BrowserViewport {
+    /**
+     * @type {HTMLElement}
+     */
     #container;
 
     /**
@@ -9,30 +12,19 @@ export class BrowserViewport {
     }
 
     /**
-     * @returns {number}
+     * @returns {ViewportDimensions}
      */
-    get width() {
-        return this.#container.clientWidth;
-    }
+    get dimensions() {
+        const width = this.#container.clientWidth;
+        const height = this.#container.clientHeight;
+        const aspectRatio = width / height;
+        const pixelRatio = Math.min(window.devicePixelRatio, 2);
 
-    /**
-     * @returns {number}
-     */
-    get height() {
-        return this.#container.clientHeight;
-    }
-
-    /**
-     * @returns {number}
-     */
-    get aspectRatio() {
-        return this.width / this.height;
-    }
-
-    /**
-     * @returns {number}
-     */
-    get pixelRatio() {
-        return window.devicePixelRatio;
+        return {
+            width: width,
+            height: height,
+            aspectRatio: aspectRatio,
+            pixelRatio: pixelRatio,
+        }
     }
 }

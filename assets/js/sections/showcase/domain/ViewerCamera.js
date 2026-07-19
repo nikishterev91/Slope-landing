@@ -25,7 +25,7 @@ export class ViewerCamera {
     /**
      * @param {Vector3D} center
      */
-    position(center) {
+    setPosition(center) {
         this.#camera.position.set(
             center.x,
             center.y,
@@ -39,6 +39,7 @@ export class ViewerCamera {
      * @param {number} aspectRatio
      */
     adjust(aspectRatio) {
+        console.log(aspectRatio);
         this.#camera.aspect = aspectRatio;
         this.#camera.updateProjectionMatrix();
     }

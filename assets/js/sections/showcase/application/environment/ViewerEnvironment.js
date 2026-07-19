@@ -34,20 +34,8 @@ export class ViewerEnvironment {
             configuration.sun.position.y,
             configuration.sun.position.z,
         );
-        this.#sun.castShadow = configuration.sun.shadows.castShadow;
 
-        this.#sun.shadow.mapSize.set(
-            configuration.sun.shadows.mapSize.x,
-            configuration.sun.shadows.mapSize.y,
-        );
-
-        this.#sun.shadow.camera.near = configuration.sun.cameraShadows.near;
-        this.#sun.shadow.camera.far = configuration.sun.cameraShadows.far;
-
-        this.#sun.shadow.camera.left = configuration.sun.cameraShadows.left;
-        this.#sun.shadow.camera.right = configuration.sun.cameraShadows.right;
-        this.#sun.shadow.camera.top = configuration.sun.cameraShadows.top;
-        this.#sun.shadow.camera.bottom = configuration.sun.cameraShadows.bottom;
+        this.#configureSunShadows(configuration.sun);
 
         this.#sunHelper.size = configuration.sunHelper.size;
         this.#intensity = configuration.environmentIntensity
@@ -91,6 +79,26 @@ export class ViewerEnvironment {
      */
     get intensity() {
         return this.#intensity;
+    }
+
+    /**
+     *
+     * @param {SunConfiguration} sunConfig
+     */
+    #configureSunShadows(sunConfig) {
+        this.#sun.castShadow = sunConfig.shadows.castShadow;
+
+        this.#sun.shadow.mapSize.set(
+            sunConfig.shadows.mapSize.x,
+            sunConfig.shadows.mapSize.y,
+        );
+
+        this.#sun.shadow.camera.near = sunConfig.cameraShadows.near;
+        this.#sun.shadow.camera.far = sunConfig.cameraShadows.far;
+        this.#sun.shadow.camera.left = sunConfig.cameraShadows.left;
+        this.#sun.shadow.camera.right = sunConfig.cameraShadows.right;
+        this.#sun.shadow.camera.top = sunConfig.cameraShadows.top;
+        this.#sun.shadow.camera.bottom = sunConfig.cameraShadows.bottom;
     }
 }
 
