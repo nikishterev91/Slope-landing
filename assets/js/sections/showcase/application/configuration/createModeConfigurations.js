@@ -68,6 +68,15 @@ export function createModeConfigurations() {
                         y: 0,
                         z: 0
                     }
+                },
+                model: {
+                    enableShadows: true,
+                    position: {
+                        x: 0,
+                        y: 0,
+                        z: 0
+                    },
+                    scale: 0.05
                 }
             }
         ],

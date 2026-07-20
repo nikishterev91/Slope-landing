@@ -1,4 +1,5 @@
 export class ViewerScene {
+    /** @type {SceneInstance} */
     #scene;
 
     /**
@@ -34,7 +35,6 @@ export class ViewerScene {
      * @param {Object} object
      */
     add(object) {
-        console.log(object.instance);
         this.#scene.add(object.instance);
     }
 

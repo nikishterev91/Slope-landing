@@ -1,11 +1,11 @@
-import { ViewerScene } from '../domain/ViewerScene.js';
-import { ViewerRenderer } from '../domain/ViewerRenderer.js';
-import { ViewerCamera } from '../domain/ViewerCamera.js';
-import { ViewerControls } from '../domain/ViewerControls.js';
-import { ViewerModelLoader } from '../domain/ViewerModelLoader.js';
+import { ViewerScene } from '../domain/model/ViewerScene.js';
+import { ViewerRenderer } from '../domain/model/ViewerRenderer.js';
+import { ViewerCamera } from '../domain/model/ViewerCamera.js';
+import { ViewerControls } from '../domain/model/ViewerControls.js';
+import { ViewerModelLoader } from '../domain/model/ViewerModelLoader.js';
 import { Viewer } from '../application/Viewer.js';
-import { ViewerModel } from "../domain/ViewerModel";
-import { SwitchViewerMode } from '../application/service/mode/SwitchViewerMode.js';
+import { ViewerModel } from "../domain/model/ViewerModel";
+import { ViewerModeConfigurator } from '../application/service/ViewerModeConfigurator.js';
 import { createModeConfigurations } from '../application/configuration/createModeConfigurations.js';
 import { ViewerEnvironment } from '../application/environment/ViewerEnvironment.js';
 import { fabricate } from '../infrastructure/adapters/outbound/three/threeJsAssetFactory.js';
@@ -13,12 +13,10 @@ import { ModelRepository } from "../infrastructure/adapters/outbound/assets/Mode
 import { BrowserViewport } from "../infrastructure/adapters/inbound/browser/BrowserViewport";
 import { ThreeJsModelBoundsCalculator } from "../infrastructure/adapters/outbound/three/ThreeJsModelBoundsCalculator";
 import { ViewerBrowserController } from "../infrastructure/adapters/inbound/browser/Controller/ViewerBrowserController";
-import {RenderViewerLoop} from "../application/service/render/RenderViewerLoop";
-import {RenderViewer} from "../application/service/render/RenderViewer";
-import {BrowserAnimationScheduler} from "../infrastructure/adapters/inbound/browser/BrowserAnimationScheduler";
-import {ResizeViewer} from "../application/service/resize/ResizeViewer";
-import {ActivateViewerModel} from "../application/service/model/ActivateViewerModel";
-import {ViewerModelRegistry} from "../application/service/model/ViewerModelRegistry";
+import { RenderViewerLoop } from "../application/service/RenderViewerLoop";
+import { BrowserAnimationScheduler } from "../infrastructure/adapters/inbound/browser/BrowserAnimationScheduler";
+import { ViewerModelRegistry } from "../application/service/ViewerModelRegistry";
+import {EcosystemGateway3D} from "../domain/service/EcosystemGateway3D";
 
 /**
  * @param {HTMLElement} container
@@ -42,7 +40,6 @@ export async function createViewerController(container) {
     const scene = new ViewerScene(assets.scene);
     const renderer = new ViewerRenderer(assets.renderer);
     const camera = new ViewerCamera(assets.perspectiveCamera);
-    console.log('creating viewer',camera);
     const orbitControls = new ViewerControls(assets.orbitControls);
     const modelLoader = new ViewerModelLoader(assets.gltfLoader);
 
@@ -53,6 +50,15 @@ export async function createViewerController(container) {
         assets.directionalLightHelper
     );
 
+    const gateway = new EcosystemGateway3D(
+        scene,
+        camera,
+        renderer,
+        orbitControls,
+        modelLoader,
+        createViewerModel
+    );
+
     /**
      * Runtime configuration
      */
@@ -61,35 +67,26 @@ export async function createViewerController(container) {
     /**
      * Application use cases
      */
-    const switchViewerMode = new SwitchViewerMode(
-        scene,
-        camera,
-        orbitControls,
-        environment,
-        configurations
-    );
-
-    const viewport = new BrowserViewport(container);
-
-    const renderViewer = new RenderViewer(scene, renderer, camera, orbitControls);
+    const modeConfigurator = new ViewerModeConfigurator(configurations, environment);
 
     const animationScheduler = new BrowserAnimationScheduler();
-    const renderViewerLoop = new RenderViewerLoop(animationScheduler, renderViewer);
-    const resizeViewer = new ResizeViewer(camera, renderer);
+    const renderViewerLoop = new RenderViewerLoop(gateway, animationScheduler);
 
     const modelRepository = new ModelRepository();
-    const modelRegistry = new ViewerModelRegistry(modelLoader, modelRepository, createViewerModel);
-    const activateViewerModel = new ActivateViewerModel(modelRegistry, scene, camera, orbitControls, viewport);
+    const modelRegistry = new ViewerModelRegistry(modelRepository);
+
+    const viewport = new BrowserViewport(container);
 
     /**
      * Application facade
      */
     const viewer =  new Viewer(
-        switchViewerMode,
+        gateway,
+        modeConfigurator,
         renderViewerLoop,
-        resizeViewer,
-        activateViewerModel
+        modelRegistry,
+        viewport,
     );
 
-    return new ViewerBrowserController(viewport, viewer, container)
+    return new ViewerBrowserController(viewer, container)
 }

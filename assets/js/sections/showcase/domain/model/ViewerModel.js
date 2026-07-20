@@ -1,10 +1,12 @@
 export class ViewerModel {
+    /** @type {ViewerModelInstance} */
     #model;
+    /** @type {ModelBoundsCalculator} */
     #modelBounds;
 
     /**
      * @param {ViewerModelInstance} model
-     * @param {ThreeJsModelBoundsCalculator} boundsCalculator
+     * @param {ModelBoundsCalculator} boundsCalculator
      */
     constructor(model, boundsCalculator) {
         this.#model = model;
@@ -19,7 +21,6 @@ export class ViewerModel {
      * @param {number} scale
      */
     setScale(scale) {
-        console.log(scale);
         this.#model.scale.setScalar(scale);
     }
 
@@ -43,21 +44,19 @@ export class ViewerModel {
         );
     }
 
-
-    enableShadows() {
+    /**
+     * @param {boolean} enabled
+     */
+    handleShadows(enabled) {
         this.#model.traverse((object) => {
             if (!object.isMesh) {
                 return;
             }
 
-            object.castShadow = true;
-            object.receiveShadow = true;
-        });
-    }
+            if (enabled) {
+                object.castShadow = true;
+                object.receiveShadow = true;
 
-    disableShadows() {
-        this.#model.traverse((object) => {
-            if (!object.isMesh) {
                 return;
             }
 

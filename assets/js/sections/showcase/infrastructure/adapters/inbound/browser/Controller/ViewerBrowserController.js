@@ -1,60 +1,60 @@
 export class ViewerBrowserController {
-    /** @type {BrowserViewport} */
-    #viewport;
     /** @type {Viewer} */
     #viewer;
     /** @type {HTMLElement} */
     #container;
-    /** @type {ResizeObserver} */
+    /** @type {ResizeObserver|null} */
     #resizeObserver = null;
     #initialized = false;
 
     /**
-     * @param {BrowserViewport} viewport
      * @param {Viewer} viewer
      * @param {HTMLElement} container
      */
-    constructor(viewport, viewer, container) {
-        this.#viewport = viewport;
+    constructor(viewer, container) {
         this.#viewer = viewer;
         this.#container = container;
     }
 
     /**
      * @param {ViewerModeType} mode
+     * @param {HTMLElement} container
+     *
      * @returns {Promise<void>}
      */
-    async initialize(mode) {
-        const dimensions = this.#viewport.dimensions;
+    async initialize(mode, container) {
         if (this.#initialized) {
-            await this.switchMode(mode);
+            await this.switchMode(mode, container);
 
             return;
         }
 
-        await this.#viewer.initialize(mode, dimensions);
-
-        this.#startObservingContainer();
+        await this.#viewer.initialize(mode);
+        this.#startObservingContainer(container);
 
         this.#initialized = true;
     }
 
     /**
      * @param {ViewerModeType} mode
+     * @param {HTMLElement} container
      *
      * @returns {Promise<void>}
      */
-    async switchMode(mode) {
+    async switchMode(mode, container) {
         if (!this.#initialized) {
-            await this.initialize(mode);
+            await this.initialize(mode, container);
 
             return;
         }
 
-        await this.#viewer.switchMode(mode, this.#viewport.dimensions);
+        await this.#viewer.switchMode(mode);
     }
 
-    #startObservingContainer() {
+    /**
+     * @param {HTMLElement} container
+     */
+    #startObservingContainer(container) {
         if (this.#resizeObserver) {
             return;
         }
@@ -62,7 +62,6 @@ export class ViewerBrowserController {
         this.#resizeObserver = new ResizeObserver(
             entries => {
                 const entry = entries[0];
-
                 if (!entry) {
                     return;
                 }
@@ -73,9 +72,10 @@ export class ViewerBrowserController {
                     return;
                 }
 
-                console.log('i should be resizing now')
-                this.#viewer.resize(this.#viewport.dimensions);
+                this.#viewer.resize();
             }
         );
+
+        this.#resizeObserver.observe(container);
     }
 }

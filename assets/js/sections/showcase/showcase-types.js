@@ -139,11 +139,19 @@
  */
 
 /**
+ * @typedef {Object} ModelModeConfiguration
+ * @property {boolean} enableShadows
+ * @property {number} scale
+ * @property {Vector3D} position
+ */
+
+/**
  * @typedef {Object} ViewerModeConfiguration
  * @property {SceneModeConfiguration} scene
  * @property {RendererModeConfiguration} renderer
  * @property {CameraModeConfiguration} camera
  * @property {ControlsModeConfiguration} controls
+ * @property {ModelModeConfiguration} model
  */
 
 /**
@@ -187,7 +195,11 @@
  */
 
 /**
- * @typedef {ThreeJsModelBoundsCalculator} ModelBounds
+ * @typedef {ThreeJsModelBoundsCalculator} ModelBoundsCalculator
+ */
+
+/**
+ * @typedef {Object} ModelBounds
  *
  * @property {Vector3D} center
  * @property {Vector3D} size

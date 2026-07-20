@@ -34,7 +34,7 @@
     const promise3D = (
         async () => {
             const controller3D = await window.initThreeJsShowcase(container);
-            await controller3D.initialize(initialMode);
+            await controller3D.initialize(initialMode, container);
 
             return controller3D;
         }
@@ -74,8 +74,6 @@
 
             });
         } catch (error) {
-            console.error('Unable to display the Three.js showcase:', error);
-
             launch3d.disabled = false;
         }
     });

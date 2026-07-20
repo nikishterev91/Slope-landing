@@ -1,15 +1,18 @@
 export class RenderViewerLoop {
+    /** @type {EcosystemGateway3D} */
+    #gateway;
+    /** @type {AnimationScheduler} */
     #scheduler;
-    #renderViewer;
+    /** @type {number|null} */
     #frameId = null;
 
     /**
+     * @param {EcosystemGateway3D} gateway
      * @param {AnimationScheduler} scheduler
-     * @param {RenderViewer} renderViewer
      */
-    constructor(scheduler, renderViewer) {
+    constructor(gateway, scheduler) {
+        this.#gateway = gateway;
         this.#scheduler = scheduler;
-        this.#renderViewer = renderViewer;
     }
 
     start() {
@@ -19,7 +22,7 @@ export class RenderViewerLoop {
 
         const animate = () => {
             this.#frameId = this.#scheduler.request(animate);
-            this.#renderViewer.execute();
+            this.#gateway.fireRenderEvent();
         };
 
         animate();

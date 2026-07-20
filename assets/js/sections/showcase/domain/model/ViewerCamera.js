@@ -1,8 +1,8 @@
 export class ViewerCamera {
+    /** @type {PerspectiveCameraInstance} */
     #camera;
 
     /**
-     *
      * @param {PerspectiveCameraInstance} camera
      */
     constructor(camera) {
@@ -32,14 +32,13 @@ export class ViewerCamera {
             center.z,
         );
 
-        this.#camera.lookAt(center);
+        this.#camera.lookAt(center.x, center.y, center.z);
     }
 
     /**
      * @param {number} aspectRatio
      */
     adjust(aspectRatio) {
-        console.log(aspectRatio);
         this.#camera.aspect = aspectRatio;
         this.#camera.updateProjectionMatrix();
     }

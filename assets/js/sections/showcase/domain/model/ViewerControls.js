@@ -1,8 +1,8 @@
 export class ViewerControls {
+    /** @type {OrbitControlsInstance} */
     #controls;
 
     /**
-     *
      * @param {OrbitControlsInstance} controls
      */
     constructor(controls) {
@@ -14,7 +14,6 @@ export class ViewerControls {
     }
 
     /**
-     *
      * @param {ControlsModeConfiguration} configuration
      */
     configure(configuration) {
