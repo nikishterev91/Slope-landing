@@ -33,3 +33,4 @@ phpstan.neon
 /public/images/
 /public/models/
 /assets/models/onlyHousesGlb.glb
+/assets/models/terrainAndHousesCompressedInstansiatedCompressed4kResolution.glb
