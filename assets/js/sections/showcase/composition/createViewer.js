@@ -16,7 +16,9 @@ import { ViewerBrowserController } from "../infrastructure/adapters/inbound/brow
 import { RenderViewerLoop } from "../application/service/RenderViewerLoop";
 import { BrowserAnimationScheduler } from "../infrastructure/adapters/inbound/browser/BrowserAnimationScheduler";
 import { ViewerModelRegistry } from "../application/service/ViewerModelRegistry";
-import { ViewerRuntime } from "../domain/service/ViewerRuntime";
+import { ViewerDisplay } from "../domain/service/ViewerDisplay";
+import { ViewerFrameRenderer } from "../domain/service/ViewerFrameRenderer";
+import { ViewerModelRuntime } from "../domain/service/ViewerModelRuntime";
 
 /**
  * @param {HTMLElement} container
@@ -45,11 +47,22 @@ export async function createViewerController(container) {
     }
 
     // Domain service
-    const runtime = new ViewerRuntime(
+    const frameRenderer = new ViewerFrameRenderer(
         scene,
         camera,
         renderer,
         orbitControls,
+    );
+
+    const display = new ViewerDisplay(
+        scene,
+        camera,
+        renderer,
+        orbitControls
+    );
+
+    const modelRuntime = new ViewerModelRuntime(
+        scene,
         modelLoader,
         createViewerModel
     );
@@ -66,12 +79,13 @@ export async function createViewerController(container) {
     );
 
     const modeConfigurator = new ViewerModeConfigurator(configurations, environment);
-    const renderViewerLoop = new RenderViewerLoop(runtime, animationScheduler);
+    const renderViewerLoop = new RenderViewerLoop(frameRenderer, animationScheduler);
     const modelRegistry = new ViewerModelRegistry(modelRepository);
 
     //Application facade
     const viewer =  new Viewer(
-        runtime,
+        display,
+        modelRuntime,
         modeConfigurator,
         renderViewerLoop,
         modelRegistry,

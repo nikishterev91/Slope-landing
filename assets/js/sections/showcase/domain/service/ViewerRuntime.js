@@ -8,14 +8,19 @@ import {ViewerModel} from "../model/ViewerModel";
 export class ViewerRuntime {
     /** @type {ViewerScene} */
     #scene;
+
     /** @type {ViewerCamera} */
     #camera;
+
     /** @type {ViewerRenderer} */
     #renderer;
+
     /** @type {ViewerControls} */
     #controls;
+
     /** @type {ViewerModelLoader} */
     #modelLoader;
+
     /** @type {CreateViewerModel} */
     #createViewerModel;
 
@@ -108,7 +113,7 @@ export class ViewerRuntime {
         newModel.setVisible(true);
 
         const bounds = newModel.getBounds();
-        this.#camera.setPosition(bounds.center);
+        this.#camera.frame(bounds.center);
 
         this.#camera.adjust(
             dimensions.aspectRatio,

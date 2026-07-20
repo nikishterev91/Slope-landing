@@ -36,6 +36,10 @@ export class ViewerControls {
         this.update();
     }
 
+    setTarget(position) {
+        this.#controls.target = position;
+    }
+
     update() {
         this.#controls.update();
     }

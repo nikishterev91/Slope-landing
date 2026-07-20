@@ -1,17 +1,17 @@
 export class RenderViewerLoop {
-    /** @type {ViewerRuntime} */
-    #gateway;
+    /** @type {ViewerFrameRenderer} */
+    #frameRenderer;
     /** @type {AnimationScheduler} */
     #scheduler;
     /** @type {number|null} */
     #frameId = null;
 
     /**
-     * @param {ViewerRuntime} gateway
+     * @param {ViewerFrameRenderer} frameRenderer
      * @param {AnimationScheduler} scheduler
      */
-    constructor(gateway, scheduler) {
-        this.#gateway = gateway;
+    constructor(frameRenderer, scheduler) {
+        this.#frameRenderer = frameRenderer;
         this.#scheduler = scheduler;
     }
 
@@ -22,7 +22,7 @@ export class RenderViewerLoop {
 
         const animate = () => {
             this.#frameId = this.#scheduler.request(animate);
-            this.#gateway.render();
+            this.#frameRenderer.render();
         };
 
         animate();

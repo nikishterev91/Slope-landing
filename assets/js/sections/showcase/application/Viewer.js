@@ -1,100 +1,90 @@
 export class Viewer {
-    /** @type {ViewerRuntime} */
-    #runtime;
+    /** @type {ViewerDisplay} */
+    #display;
+
+    /** @type {ViewerModelRuntime} */
+    #modelRuntime;
 
     /** @type {ViewerModeConfigurator} */
     #modeConfigurator;
 
     /** @type {RenderViewerLoop} */
-    #renderViewerLoop;
-;
+    #renderLoop;
+
     /** @type {ViewerModelRegistry} */
     #modelRegistry;
 
     /**
-     * @param {ViewerRuntime} runtime
-     * @param {ViewerModeConfigurator} switchViewerMode
-     * @param {RenderViewerLoop} renderViewerLoop
+     * @param {ViewerDisplay} display
+     * @param {ViewerModelRuntime} modelRuntime
+     * @param {ViewerModeConfigurator} modeConfigurator
+     * @param {RenderViewerLoop} renderLoop
      * @param {ViewerModelRegistry} modelRegistry
      */
     constructor(
-        runtime,
-        switchViewerMode,
-        renderViewerLoop,
-        modelRegistry,
+        display,
+        modelRuntime,
+        modeConfigurator,
+        renderLoop,
+        modelRegistry
     ) {
-        this.#runtime = runtime;
-        this.#modeConfigurator = switchViewerMode;
-        this.#renderViewerLoop = renderViewerLoop
+        this.#display = display;
+        this.#modelRuntime = modelRuntime;
+        this.#modeConfigurator = modeConfigurator;
+        this.#renderLoop = renderLoop;
         this.#modelRegistry = modelRegistry;
     }
 
-    /**
-     * @param {ViewerModeType} mode
-     * @param {ViewportDimensions} dimensions
-     *
-     * @returns {Promise<Viewer>}
-     */
     async initialize(mode, dimensions) {
         await this.switchMode(mode, dimensions);
 
-        this.#renderViewerLoop.start();
+        this.#renderLoop.start();
 
         return this;
     }
 
-    /**
-     * @param {ViewerModeType} mode
-     * @param {ViewportDimensions} dimensions
-     */
     async switchMode(mode, dimensions) {
-        const config
-            = this.#modeConfigurator.getModeConfiguration(mode);
+        const configuredMode =
+            this.#modeConfigurator.getModeConfiguration(mode);
 
-        this.#runtime.configureMode(
-            config.modeConfiguration,
-            config.environment
+        this.#display.configure(
+            configuredMode.modeConfiguration,
+            configuredMode.environment
         );
 
-        this.resize(dimensions);
+        this.#display.resize(dimensions);
 
-        await this.#handleModel(mode,config.modeConfiguration.model, dimensions);
+        await this.#activateModel(mode, configuredMode.modeConfiguration.model);
     }
 
-    /**
-     * @param {ViewportDimensions} dimensions
-     */
     resize(dimensions) {
-        this.#runtime.resize(dimensions);
+        this.#display.resize(dimensions);
     }
 
-    /**
-     * @param {string} mode
-     * @param {ModelModeConfiguration} modelConfig
-     * @param {ViewportDimensions} dimensions
-     * @returns {Promise<void>}
-     */
-    async #handleModel(mode, modelConfig, dimensions) {
+    async #activateModel(mode, modelConfiguration) {
         if (!this.#modelRegistry.has(mode)) {
-            const modelUrl = this.#modelRegistry.getModelUrl(mode)
+            const modelUrl = this.#modelRegistry.getModelUrl(mode);
 
-            this.#modelRegistry.cache(mode, await this.#runtime.createViewerModel(modelUrl));
+            const model = await this.#modelRuntime.load(modelUrl);
+
+            this.#modelRegistry.cache(mode, model);
         }
 
-        const newModel = this.#modelRegistry.getModel(mode);
+        const nextModel = this.#modelRegistry.getModel(mode);
 
-        const activeModel = this.#modelRegistry.getActiveModel();
+        const previousModel = this.#modelRegistry.getActiveModel();
 
-        this.#runtime.activateModel(
-            modelConfig,
-            dimensions,
-            newModel,
-            activeModel
+        this.#modelRuntime.prepare(nextModel, modelConfiguration
         );
 
-        if (newModel !== activeModel) {
-            this.#modelRegistry.setActiveModel(newModel);
+        this.#modelRuntime.activate(nextModel, previousModel);
+
+        const bounds = nextModel.getBounds();
+
+        this.#display.frame(bounds);
+
+        if (nextModel !== previousModel) {
+            this.#modelRegistry.setActiveModel(nextModel);
         }
     }
 }
-
