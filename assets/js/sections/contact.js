@@ -1,6 +1,23 @@
 (function () {
     "use strict";
 
+    /**
+     * @typedef {Object} I18n
+     * @property {Object} validation
+     * @property {string} validation.fullName
+     * @property {string} validation.email
+     * @property {string} validation.phone
+     * @property {string} validation.project
+     * @property {string} validation.message
+     *
+     * @property {Object} showcase
+     * @property {string} showcase.loading
+     * @property {string} showcase.ready
+     */
+
+    /** @type {I18n} */
+    const i18n = window.i18n;
+
     const form = document.getElementById('inquiryForm');
     const success = document.getElementById('formSuccess');
 

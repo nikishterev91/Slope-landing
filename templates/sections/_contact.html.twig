@@ -15,7 +15,7 @@
         <form class="form glass-panel reveal" id="inquiryForm" novalidate>
             <div class="form__row">
                 <div class="field">
-                    <label for="name">{{ 'contact.sections.full_name' | trans({}, 'messages') }}</label>
+                    <label for="name">{{ 'contact.form.full_name' | trans({}, 'messages') }}</label>
                     <input type="text" id="name" name="name" autocomplete="name" />
                     <small class="field__error" data-error-for="name"></small>
                 </div>
@@ -23,12 +23,12 @@
 
             <div class="form__row form__row--split">
                 <div class="field">
-                    <label for="email">{{ 'contact.sections.email' | trans({}, 'messages') }}</label>
+                    <label for="email">{{ 'contact.form.email' | trans({}, 'messages') }}</label>
                     <input type="email" id="email" name="email" autocomplete="email" />
                     <small class="field__error" data-error-for="email"></small>
                 </div>
                 <div class="field">
-                    <label for="phone">{{ 'contact.sections.phone' | trans({}, 'messages') }}</label>
+                    <label for="phone">{{ 'contact.form.phone' | trans({}, 'messages') }}</label>
                     <input type="tel" id="phone" name="phone" autocomplete="tel" />
                     <small class="field__error" data-error-for="phone"></small>
                 </div>
@@ -36,12 +36,12 @@
 
             <div class="form__row">
                 <div class="field">
-                    <label for="project">{{ 'contact.sections.project_interest' | trans({}, 'messages') }}</label>
+                    <label for="project">{{ 'contact.form.project_interest' | trans({}, 'messages') }}</label>
                     <select id="project" name="project">
-                        <option value="">{{ 'contact.sections.select_residence' | trans({}, 'messages') }}</option>
-                        <option value="north">{{ 'contact.sections.options.north_house' | trans({}, 'messages') }}</option>
-                        <option value="south">{{ 'contact.sections.options.south_house' | trans({}, 'messages') }}</option>
-                        <option value="either">{{ 'contact.sections.options.either' | trans({}, 'messages') }}</option>
+                        <option value="">{{ 'contact.form.select_residence' | trans({}, 'messages') }}</option>
+                        <option value="north">{{ 'contact.form.options.north_house' | trans({}, 'messages') }}</option>
+                        <option value="south">{{ 'contact.form.options.south_house' | trans({}, 'messages') }}</option>
+                        <option value="either">{{ 'contact.form.options.either' | trans({}, 'messages') }}</option>
                     </select>
                     <small class="field__error" data-error-for="project"></small>
                 </div>
@@ -49,15 +49,15 @@
 
             <div class="form__row">
                 <div class="field">
-                    <label for="message">{{ 'contact.sections.custom_message' | trans({}, 'messages') }}</label>
+                    <label for="message">{{ 'contact.form.custom_message' | trans({}, 'messages') }}</label>
                     <textarea id="message" name="message" rows="4"></textarea>
                     <small class="field__error" data-error-for="message"></small>
                 </div>
             </div>
 
-            <button type="submit" class="btn btn--gold form__submit">{{ 'contact.sections.send_inquiry' | trans({}, 'messages') }}</button>
+            <button type="submit" class="btn btn--gold form__submit">{{ 'contact.form.send_inquiry' | trans({}, 'messages') }}</button>
             <p class="form__success" id="formSuccess" role="status" hidden>
-                {{ 'contact.sections.success' | trans({}, 'messages') }}            </p>
+                {{ 'contact.form.success' | trans({}, 'messages') }}            </p>
         </form>
     </div>
 </section>

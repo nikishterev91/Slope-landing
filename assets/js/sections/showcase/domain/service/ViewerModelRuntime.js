@@ -21,7 +21,8 @@ export class ViewerModelRuntime {
         modelLoader,
         createViewerModel
     ) {
-        this.#validate(scene, renderer);
+        this.#validate(scene, modelLoader);
+
         this.#scene = scene;
         this.#modelLoader = modelLoader;
         this.#createViewerModel = createViewerModel;
@@ -46,17 +47,9 @@ export class ViewerModelRuntime {
             return;
         }
 
-        model.setScale(
-            configuration.scale
-        );
-
-        model.setPosition(
-            configuration.position
-        );
-
-        model.handleShadows(
-            configuration.enableShadows
-        );
+        model.setScale(configuration.scale);
+        model.setPosition(configuration.position);
+        model.handleShadows(configuration.enableShadows);
 
         this.#scene.add(model);
     }
