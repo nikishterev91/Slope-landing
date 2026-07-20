@@ -16,7 +16,7 @@ import { ViewerBrowserController } from "../infrastructure/adapters/inbound/brow
 import { RenderViewerLoop } from "../application/service/RenderViewerLoop";
 import { BrowserAnimationScheduler } from "../infrastructure/adapters/inbound/browser/BrowserAnimationScheduler";
 import { ViewerModelRegistry } from "../application/service/ViewerModelRegistry";
-import {ViewerRuntime} from "../domain/service/ViewerRuntime";
+import { ViewerRuntime } from "../domain/service/ViewerRuntime";
 
 /**
  * @param {HTMLElement} container
@@ -57,22 +57,19 @@ export async function createViewerController(container) {
     //Runtime configuration
     const configurations = createModeConfigurations();
 
-    /**
-     * Application services
-     */
+    //Application services
     const environment = new ViewerEnvironment(
         assets.lightingTexture,
         assets.backgroundTexture,
         assets.directionalLight,
         assets.directionalLightHelper
     );
+
     const modeConfigurator = new ViewerModeConfigurator(configurations, environment);
     const renderViewerLoop = new RenderViewerLoop(runtime, animationScheduler);
     const modelRegistry = new ViewerModelRegistry(modelRepository);
 
-    /**
-     * Application facade
-     */
+    //Application facade
     const viewer =  new Viewer(
         runtime,
         modeConfigurator,

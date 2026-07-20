@@ -28,3 +28,7 @@ phpstan.neon
 /.php-cs-fixer.cache
 ###< friendsofphp/php-cs-fixer ###
 /assets/models/onlyHousesGlb.glb
+/assets/exr/
+/assets/hdri/
+/public/images/
+/public/models/
