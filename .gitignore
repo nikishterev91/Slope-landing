@@ -32,3 +32,4 @@ phpstan.neon
 /assets/hdri/
 /public/images/
 /public/models/
+/assets/models/onlyHousesGlb.glb
