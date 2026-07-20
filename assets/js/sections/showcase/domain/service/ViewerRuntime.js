@@ -5,7 +5,7 @@ import {ViewerControls} from "../model/ViewerControls";
 import {ViewerModelLoader} from "../model/ViewerModelLoader";
 import {ViewerModel} from "../model/ViewerModel";
 
-export class EcosystemGateway3D {
+export class ViewerRuntime {
     /** @type {ViewerScene} */
     #scene;
     /** @type {ViewerCamera} */
@@ -49,13 +49,13 @@ export class EcosystemGateway3D {
      * @param configuration
      * @param {ViewerEnvironment} environment
      */
-    initializeConfigurationSequence(configuration, environment) {
+    configureMode(configuration, environment) {
         this.#scene.configure(environment);
         this.#camera.configure(configuration.camera);
         this.#controls.configure(configuration.controls);
     }
 
-    fireResizeEvent(dimensions) {
+    resize(dimensions) {
         this.#camera.adjust(dimensions.aspectRatio);
         this.#renderer.adjust(
             dimensions.width,
@@ -64,7 +64,7 @@ export class EcosystemGateway3D {
         );
     }
 
-    fireRenderEvent() {
+    render() {
         this.#controls.update();
 
         this.#renderer.render(
@@ -90,7 +90,7 @@ export class EcosystemGateway3D {
      * @param {ViewerModel} newModel
      * @param {ViewerModel|null} previousModel
      */
-    initializeModelConfigurationSequence(configuration, dimensions, newModel, previousModel) {
+    activateModel(configuration, dimensions, newModel, previousModel) {
         if (!(newModel instanceof ViewerModel)) {
             throw new TypeError('Model must be an instance of ViewerModel');
         }

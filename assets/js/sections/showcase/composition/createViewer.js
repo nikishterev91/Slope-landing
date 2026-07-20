@@ -16,7 +16,7 @@ import { ViewerBrowserController } from "../infrastructure/adapters/inbound/brow
 import { RenderViewerLoop } from "../application/service/RenderViewerLoop";
 import { BrowserAnimationScheduler } from "../infrastructure/adapters/inbound/browser/BrowserAnimationScheduler";
 import { ViewerModelRegistry } from "../application/service/ViewerModelRegistry";
-import {EcosystemGateway3D} from "../domain/service/EcosystemGateway3D";
+import {ViewerRuntime} from "../domain/service/ViewerRuntime";
 
 /**
  * @param {HTMLElement} container
@@ -25,32 +25,27 @@ import {EcosystemGateway3D} from "../domain/service/EcosystemGateway3D";
  */
 export async function createViewerController(container) {
     const assets =  await fabricate(container);
+
+    // Infrastructure
+    const viewport = new BrowserViewport(container);
+    const animationScheduler = new BrowserAnimationScheduler();
+    const modelRepository = new ModelRepository();
     const modelBoundsCalculator = new ThreeJsModelBoundsCalculator();
 
-    /**
-     * @type {CreateViewerModel}
-     */
-    const createViewerModel = (modelInstance) => {
-        return new ViewerModel(modelInstance, modelBoundsCalculator)
-    }
-
-    /**
-     * Core objects
-     */
+    // Domain wrappers
     const scene = new ViewerScene(assets.scene);
     const renderer = new ViewerRenderer(assets.renderer);
     const camera = new ViewerCamera(assets.perspectiveCamera);
     const orbitControls = new ViewerControls(assets.orbitControls);
     const modelLoader = new ViewerModelLoader(assets.gltfLoader);
 
-    const environment = new ViewerEnvironment(
-        assets.lightingTexture,
-        assets.backgroundTexture,
-        assets.directionalLight,
-        assets.directionalLightHelper
-    );
+    /** @type {CreateViewerModel} */
+    const createViewerModel = (modelInstance) => {
+        return new ViewerModel(modelInstance, modelBoundsCalculator)
+    }
 
-    const gateway = new EcosystemGateway3D(
+    // Domain service
+    const runtime = new ViewerRuntime(
         scene,
         camera,
         renderer,
@@ -59,34 +54,32 @@ export async function createViewerController(container) {
         createViewerModel
     );
 
-    /**
-     * Runtime configuration
-     */
+    //Runtime configuration
     const configurations = createModeConfigurations();
 
     /**
-     * Application use cases
+     * Application services
      */
+    const environment = new ViewerEnvironment(
+        assets.lightingTexture,
+        assets.backgroundTexture,
+        assets.directionalLight,
+        assets.directionalLightHelper
+    );
     const modeConfigurator = new ViewerModeConfigurator(configurations, environment);
-
-    const animationScheduler = new BrowserAnimationScheduler();
-    const renderViewerLoop = new RenderViewerLoop(gateway, animationScheduler);
-
-    const modelRepository = new ModelRepository();
+    const renderViewerLoop = new RenderViewerLoop(runtime, animationScheduler);
     const modelRegistry = new ViewerModelRegistry(modelRepository);
-
-    const viewport = new BrowserViewport(container);
 
     /**
      * Application facade
      */
     const viewer =  new Viewer(
-        gateway,
+        runtime,
         modeConfigurator,
         renderViewerLoop,
         modelRegistry,
-        viewport,
     );
 
-    return new ViewerBrowserController(viewer, container)
+    // Inbound adapter
+    return new ViewerBrowserController(viewer, viewport, container);
 }

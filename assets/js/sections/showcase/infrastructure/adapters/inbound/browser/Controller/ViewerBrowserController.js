@@ -1,6 +1,8 @@
 export class ViewerBrowserController {
     /** @type {Viewer} */
     #viewer;
+    /** @type {BrowserViewport} */
+    #viewport;
     /** @type {HTMLElement} */
     #container;
     /** @type {ResizeObserver|null} */
@@ -9,11 +11,13 @@ export class ViewerBrowserController {
 
     /**
      * @param {Viewer} viewer
+     * @param {BrowserViewport} viewport
      * @param {HTMLElement} container
      */
-    constructor(viewer, container) {
+    constructor(viewer, viewport, container) {
         this.#viewer = viewer;
         this.#container = container;
+        this.#viewport = viewport;
     }
 
     /**
@@ -29,7 +33,7 @@ export class ViewerBrowserController {
             return;
         }
 
-        await this.#viewer.initialize(mode);
+        await this.#viewer.initialize(mode, this.#viewport.dimensions);
         this.#startObservingContainer(container);
 
         this.#initialized = true;
@@ -48,7 +52,7 @@ export class ViewerBrowserController {
             return;
         }
 
-        await this.#viewer.switchMode(mode);
+        await this.#viewer.switchMode(mode, this.#viewport.dimensions);
     }
 
     /**
@@ -72,7 +76,7 @@ export class ViewerBrowserController {
                     return;
                 }
 
-                this.#viewer.resize();
+                this.#viewer.resize(this.#viewport.dimensions);
             }
         );
 

@@ -1,6 +1,6 @@
 export class Viewer {
-    /** @type {EcosystemGateway3D} */
-    #gateway;
+    /** @type {ViewerRuntime} */
+    #runtime;
 
     /** @type {ViewerModeConfigurator} */
     #modeConfigurator;
@@ -11,83 +11,83 @@ export class Viewer {
     /** @type {ViewerModelRegistry} */
     #modelRegistry;
 
-    /** @type {BrowserViewport} */
-    #viewport;
-
     /**
-     * @param {EcosystemGateway3D} gateway
+     * @param {ViewerRuntime} runtime
      * @param {ViewerModeConfigurator} switchViewerMode
      * @param {RenderViewerLoop} renderViewerLoop
      * @param {ViewerModelRegistry} modelRegistry
-     * @param {BrowserViewport} viewport
      */
     constructor(
-        gateway,
+        runtime,
         switchViewerMode,
         renderViewerLoop,
         modelRegistry,
-        viewport
     ) {
-        this.#gateway = gateway;
+        this.#runtime = runtime;
         this.#modeConfigurator = switchViewerMode;
         this.#renderViewerLoop = renderViewerLoop
         this.#modelRegistry = modelRegistry;
-        this.#viewport = viewport;
     }
 
     /**
      * @param {ViewerModeType} mode
+     * @param {ViewportDimensions} dimensions
+     *
      * @returns {Promise<Viewer>}
      */
-    async initialize(mode) {
-        await this.switchMode(mode);
+    async initialize(mode, dimensions) {
+        await this.switchMode(mode, dimensions);
+
+        this.#renderViewerLoop.start();
 
         return this;
     }
 
     /**
      * @param {ViewerModeType} mode
+     * @param {ViewportDimensions} dimensions
      */
-    async switchMode(mode) {
+    async switchMode(mode, dimensions) {
         const config
             = this.#modeConfigurator.getModeConfiguration(mode);
 
-        this.#gateway.initializeConfigurationSequence(
+        this.#runtime.configureMode(
             config.modeConfiguration,
             config.environment
         );
 
-        this.resize();
-        this.#renderViewerLoop.start();
+        this.resize(dimensions);
 
-        await this.#handleModel(mode,config.modeConfiguration.model);
+        await this.#handleModel(mode,config.modeConfiguration.model, dimensions);
     }
 
-    resize() {
-        this.#gateway.fireResizeEvent(
-            this.#viewport.dimensions
-        );
+    /**
+     * @param {ViewportDimensions} dimensions
+     */
+    resize(dimensions) {
+        this.#runtime.resize(dimensions);
     }
 
     /**
      * @param {string} mode
      * @param {ModelModeConfiguration} modelConfig
+     * @param {ViewportDimensions} dimensions
      * @returns {Promise<void>}
      */
-    async #handleModel(mode, modelConfig) {
-        if (this.#modelRegistry.has(mode)) {
+    async #handleModel(mode, modelConfig, dimensions) {
+        if (!this.#modelRegistry.has(mode)) {
             const modelUrl = this.#modelRegistry.getModelUrl(mode)
 
-            this.#modelRegistry.cache(mode, await this.#gateway.createViewerModel(modelUrl));
+            this.#modelRegistry.cache(mode, await this.#runtime.createViewerModel(modelUrl));
         }
 
         const newModel = this.#modelRegistry.getModel(mode);
 
         const activeModel = this.#modelRegistry.getActiveModel();
 
-        this.#gateway.initializeModelConfigurationSequence(
+        this.#runtime.activateModel(
             modelConfig,
-            this.#viewport.dimensions,
+            dimensions,
             newModel,
             activeModel
         );

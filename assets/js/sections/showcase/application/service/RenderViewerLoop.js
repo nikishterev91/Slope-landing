@@ -1,5 +1,5 @@
 export class RenderViewerLoop {
-    /** @type {EcosystemGateway3D} */
+    /** @type {ViewerRuntime} */
     #gateway;
     /** @type {AnimationScheduler} */
     #scheduler;
@@ -7,7 +7,7 @@ export class RenderViewerLoop {
     #frameId = null;
 
     /**
-     * @param {EcosystemGateway3D} gateway
+     * @param {ViewerRuntime} gateway
      * @param {AnimationScheduler} scheduler
      */
     constructor(gateway, scheduler) {
@@ -22,7 +22,7 @@ export class RenderViewerLoop {
 
         const animate = () => {
             this.#frameId = this.#scheduler.request(animate);
-            this.#gateway.fireRenderEvent();
+            this.#gateway.render();
         };
 
         animate();
