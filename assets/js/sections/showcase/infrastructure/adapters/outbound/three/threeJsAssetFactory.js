@@ -11,21 +11,16 @@ import { getDecoderPaths } from "../assets/decoderRepository";
 
 /**
  *
- * @returns {SceneInstance}
- */
-function createScene() {
-    return new THREE.Scene();
-}
-
-/**
- *
  * @param container
  *
  * @returns {Promise<RendererInstance>}
  */
 async function createRenderer(container) {
     // If not supported WebGPURenderer falls back to WebGL 2 backend
-    const renderer = new WebGPURenderer({ antialias: true });
+    const renderer = new WebGPURenderer({
+        antialias: true,
+        toneMapping: THREE.ACESFilmicToneMapping
+    });
     await renderer.init();
 
     container.appendChild(renderer.domElement);
@@ -57,23 +52,6 @@ function createLoader(renderer) {
 }
 
 /**
- * @returns {PerspectiveCameraInstance}
- */
-function createPerspectiveCamera() {
-    return new THREE.PerspectiveCamera();
-}
-
-/**
- * @param {PerspectiveCameraInstance} perspectiveCamera
- * @param {RendererInstance} renderer
- *
- * @returns {OrbitControlsInstance}
- */
-function createOrbitControls(perspectiveCamera, renderer) {
-    return new OrbitControls(perspectiveCamera, renderer.domElement);
-}
-
-/**
  * @returns {Promise<{
  *     lightingTexture: LightingTexture,
  *     backgroundTexture: BackgroundTexture
@@ -94,40 +72,24 @@ async function createTextures() {
 
 
 /**
- * @returns {DirectionalLightInstance}
- */
-function createDirectionalLight() {
-    return new THREE.DirectionalLight();
-
-}
-
-/**
- * @param {DirectionalLightInstance} directionalLight
- *
- * @returns {DirectionalLightHelperInstance}
- */
-function createDirectionalLightHelper(directionalLight) {
-    return new THREE.DirectionalLightHelper(directionalLight);
-
-}
-
-/**
  * @param {HTMLElement} container
  *
  * @returns {Promise<ThreeAssets>}
  */
 export async function fabricate(container) {
-    const scene = createScene();
+    const scene =  new THREE.Scene();
     const renderer = await createRenderer(container);
     const gltfLoader = createLoader(renderer);
-    const perspectiveCamera = createPerspectiveCamera();
-    const orbitControls = createOrbitControls(perspectiveCamera, renderer);
+    const perspectiveCamera = new THREE.PerspectiveCamera();
+    const orbitControls =  new OrbitControls(perspectiveCamera, renderer.domElement);
+
     const {
         lightingTexture,
         backgroundTexture,
     } = await createTextures();
-    const directionalLight = createDirectionalLight();
-    const directionalLightHelper = createDirectionalLightHelper(directionalLight);
+
+    const directionalLight = new THREE.DirectionalLight();
+    const directionalLightHelper = new THREE.DirectionalLightHelper(directionalLight);
 
     return {
         scene,

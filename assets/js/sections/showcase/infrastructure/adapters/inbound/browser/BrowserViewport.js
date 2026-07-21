@@ -11,10 +11,6 @@ export class BrowserViewport {
         this.#container = container;
     }
 
-    get container() {
-        return this.#container;
-    }
-
     /**
      * @returns {ViewportDimensions}
      */

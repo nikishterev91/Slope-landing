@@ -1,7 +1,8 @@
 export class ModelRepository {
     #models = Object.freeze({
         realistic:
-            '/models/2k-radius-terrain-decimated-10k.glb',
+            // '/models/2k-radius-terrain-decimated-10k.glb',
+            '/models/some-experiment-with-the-roughness-3-center-of-the-world.glb',
 
         wireframe:
             '/models/wireframe.glb',

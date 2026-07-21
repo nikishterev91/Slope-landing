@@ -14,7 +14,6 @@
      * @property {string} showcase.loading
      * @property {string} showcase.ready
      */
-
     /** @type {I18n} */
     const i18n = window.i18n;
 

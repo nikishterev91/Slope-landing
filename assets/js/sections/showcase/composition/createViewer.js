@@ -19,6 +19,7 @@ import { ViewerModelRegistry } from "../application/service/ViewerModelRegistry"
 import { ViewerDisplay } from "../domain/service/ViewerDisplay";
 import { ViewerFrameRenderer } from "../domain/service/ViewerFrameRenderer";
 import { ViewerModelRuntime } from "../domain/service/ViewerModelRuntime";
+import { ViewerPerformanceMonitor } from "../infrastructure/adapters/inbound/browser/PerformanceMonitor";
 
 /**
  * @param {HTMLElement} container
@@ -40,6 +41,9 @@ export async function createViewerController(container) {
     const camera = new ViewerCamera(assets.perspectiveCamera);
     const orbitControls = new ViewerControls(assets.orbitControls);
     const modelLoader = new ViewerModelLoader(assets.gltfLoader);
+
+    const performanceMonitor = new ViewerPerformanceMonitor(assets.renderer, container);
+
 
     /** @type {CreateViewerModel} */
     const createViewerModel = (modelInstance) => {
@@ -79,7 +83,7 @@ export async function createViewerController(container) {
     );
 
     const modeConfigurator = new ViewerModeConfigurator(configurations, environment);
-    const renderViewerLoop = new RenderViewerLoop(frameRenderer, animationScheduler);
+    const renderViewerLoop = new RenderViewerLoop(frameRenderer, animationScheduler, performanceMonitor);
     const modelRegistry = new ViewerModelRegistry(modelRepository);
 
     //Application facade
