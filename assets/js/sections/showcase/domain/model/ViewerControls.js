@@ -36,9 +36,13 @@ export class ViewerControls {
         this.update();
     }
 
-    // setTarget(position) {
-    //     this.#controls.target = position;
-    // }
+    /**
+     *
+     * @param {Vector3D} position
+     */
+    setTarget(position) {
+        this.#controls.target.set(position.x, position.y, position.z);
+    }
 
     update() {
         this.#controls.update();

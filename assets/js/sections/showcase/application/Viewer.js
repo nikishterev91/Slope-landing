@@ -74,8 +74,7 @@ export class Viewer {
 
         const previousModel = this.#modelRegistry.getActiveModel();
 
-        this.#modelRuntime.prepare(nextModel, modelConfiguration
-        );
+        this.#modelRuntime.prepare(nextModel, modelConfiguration);
 
         this.#modelRuntime.activate(nextModel, previousModel);
 

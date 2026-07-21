@@ -58,7 +58,7 @@ export class ViewerDisplay {
      */
     frame(bounds) {
         this.#camera.frame(bounds.center);
-        // this.#controls.setTarget(bounds.center);
+        this.#controls.setTarget(bounds.center);
         this.#controls.update();
     }
 
