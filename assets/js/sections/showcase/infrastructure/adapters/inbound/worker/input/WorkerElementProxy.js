@@ -26,6 +26,9 @@ export class WorkerElementProxy {
         this.#worker = worker;
         this.#abortController = new AbortController();
 
+        this.#element.style.touchAction = 'none';
+
+
         this.#worker.postMessage({
             type: 'make-proxy',
             id: this.id,
@@ -52,7 +55,8 @@ export class WorkerElementProxy {
                     //     'pointermove' !==  eventName,
 
                     signal: this.#abortController.signal,
-                    passive: 'contextmenu' !== eventName
+                    // passive: 'contextmenu' !== eventName
+                    passive: false
                 }
             );
         }

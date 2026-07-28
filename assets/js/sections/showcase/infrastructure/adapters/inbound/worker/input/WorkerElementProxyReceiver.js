@@ -8,11 +8,15 @@ export class WorkerElementProxyReceiver extends EventDispatcher {
     width = 1;
     height = 1;
 
+    #captured = new Set();
+
+
     style = {
         touchAction: 'none',
     };
 
     ownerDocument = this;
+    documentElement = this;
 
     /**
      * OrbitControls reads these as properties.

@@ -15,6 +15,7 @@ async function start(data) {
     * OrbitControls can use the same proxy as both the event target and ownerDocument.
     */
     proxy.ownerDocument = proxy;
+    self.document = {};
 
     viewer = await createViewer({
         canvas: data.canvas,
@@ -62,6 +63,25 @@ const handlers = {
     resize,
 };
 
+/**
+ * @param {unknown} error
+ *
+ * @returns {SerializedError}
+ */
+function serializeError(error) {
+    if (error instanceof Error) {
+        return {
+            error: error.message,
+            stack: error.stack,
+        };
+    }
+
+    return {
+        error: String(error),
+        stack: undefined,
+    };
+}
+
 self.onmessage = async event => {
     const data = event.data;
 
@@ -72,9 +92,28 @@ self.onmessage = async event => {
     }
 
     try {
-        await handler(data);
+        const result = await handler(data);
+
+        if (undefined !== data.requestId) {
+            self.postMessage({
+                requestId: data.requestId,
+                success: true,
+                result,
+            });
+        }
     } catch (error) {
-        console.error('Viewer worker error:', error);
+        if (undefined !== data.requestId) {
+            const { error, stack } = serializeError(error);
+
+            self.postMessage({
+                requestId: data.requestId,
+                success: false,
+                error: error,
+                stack: stack,
+            });
+
+            return;
+        }
 
         throw error;
     }

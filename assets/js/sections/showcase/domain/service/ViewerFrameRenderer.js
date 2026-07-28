@@ -43,6 +43,12 @@ export class ViewerFrameRenderer {
             this.#scene.instance,
             this.#camera.instance
         );
+
+        console.log(
+            this.#camera.instance.position.x,
+            this.#camera.instance.position.y,
+            this.#camera.instance.position.z
+        );
     }
 
     #validate(scene, camera, renderer, controls) {

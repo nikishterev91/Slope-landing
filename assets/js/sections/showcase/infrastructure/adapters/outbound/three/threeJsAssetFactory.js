@@ -73,7 +73,12 @@ async function createTextures() {
  */
 function createOrbitControls(renderer, element) {
     console.log(element);
-    return new OrbitControls(renderer, element);
+    const controls =  new OrbitControls(renderer, element);
+
+    console.log(controls);
+    console.log(controls.enabled);
+
+    return controls;
 }
 
 /**

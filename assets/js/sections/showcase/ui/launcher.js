@@ -33,16 +33,23 @@
 
     /** @type {ViewerModeType} */
     const initialMode = 'realistic';
-    const promise3D = (
-        async () => {
-            /** @type {ViewerBrowserController} */
+    const promise3D = (async () => {
+        try {
             const controller3D = await window.initThreeJsShowcase(container);
             await controller3D.initialize(initialMode);
+
             launch3d.disabled = false;
-            // await window.initThreeJsShowcase(container)
+
             return controller3D;
+        } catch (error) {
+            console.error(
+                'Failed to initialize 3D viewer:',
+                error
+            );
+
+            throw error;
         }
-    )();
+    })();
 
 
     // viewerPromise
@@ -62,7 +69,7 @@
         try {
             launch3d.innerHTML = `<span class="showcase__btn-dot"></span>${i18n.showcase.loading}`;
             const controller3D =  await promise3D;
-            await controller3D.switchMode('realistic');
+            await controller3D.switchMode(initialMode);
 
             launch3d.innerHTML = i18n.showcase.ready;
 

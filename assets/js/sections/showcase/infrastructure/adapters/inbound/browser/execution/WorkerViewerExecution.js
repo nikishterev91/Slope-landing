@@ -8,6 +8,11 @@ export class WorkerViewerExecution {
     /** @type {WorkerElementProxy} */
     #elementProxy;
 
+    /** @type {Map<number, {resolve: Function, reject: Function}>}*/
+    #pendingRequests = new Map();
+
+    #requestId = 0;
+
     #canvasTransferred = false;
 
     /**
@@ -19,9 +24,13 @@ export class WorkerViewerExecution {
         this.#worker = worker;
         this.#canvas = canvas;
         this.#elementProxy = elementProxy;
+
+        this.#worker.addEventListener('message', this.#handleMessage)
     }
 
     /**
+     * Used from BrowserController when worker and offscreen canvas are supported by the client browser
+     *
      * @param {ViewerExecutionOptions} options
      */
     async initialize(options) {
@@ -33,19 +42,29 @@ export class WorkerViewerExecution {
 
         this.#canvasTransferred = true;
 
-        await this.#start(offscreenCanvas, options);
+        await this.#request(
+            'start',
+            {
+                canvas: offscreenCanvas,
+                canvasId: this.#elementProxy.id,
+                options,
+            },
+            [offscreenCanvas]
+        );
     }
 
     /**
+     * Used from BrowserController when worker and offscreen canvas are supported by the client browser
+     *
      * @param {ViewerExecutionOptions} options
      */
     async switchMode(options) {
-        console.log('SWITCH MODE');
-
-        this.#worker.postMessage({
-            type: 'switch-mode',
-            options,
-        });
+        await this.#request(
+            'switch-mode',
+            {
+                options
+            }
+        );
     }
 
     /**
@@ -60,19 +79,45 @@ export class WorkerViewerExecution {
         });
     }
 
-    /**
-     * @param {OffscreenCanvas} offscreenCanvas
-     * @param {ViewerExecutionOptions} options
-     */
-    async #start(offscreenCanvas, options) {
-        this.#worker.postMessage(
-            {
-                type: 'start',
-                canvas: offscreenCanvas,
-                canvasId: this.#elementProxy.id,
-                options: options,
-            },
-            [offscreenCanvas]
-        );
+    #request(type, payload, transfer = []) {
+        const requestId = ++this.#requestId;
+
+        return new Promise((resolve, reject) => {
+            this.#pendingRequests.set(requestId, {resolve, reject});
+
+            this.#worker.postMessage(
+                {
+                    type,
+                    requestId,
+                    ...payload
+                },
+                transfer
+            );
+        });
+    }
+
+    #handleMessage = (event) => {
+        const message = event.data;
+        const pending = this.#pendingRequests.get(message.requestId);
+
+        if (!pending) {
+            return;
+        }
+
+        this.#pendingRequests.delete(message.requestId);
+
+        if (message.success) {
+            pending.resolve(message.result);
+
+            return;
+        }
+
+        const error = new Error(message.error ?? 'Viewer worker failed.');
+
+        if (message.stack) {
+            error.stack = message.error;
+        }
+
+        pending.reject(error);
     }
 }
