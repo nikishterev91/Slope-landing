@@ -35,15 +35,22 @@ export class Viewer {
         this.#modelRegistry = modelRegistry;
     }
 
-    async initialize(mode, dimensions) {
-        await this.switchMode(mode, dimensions);
+    /**
+     * @param {ViewerExecutionOptions} options
+     */
+    async initialize(options) {
+        await this.switchMode(options);
 
         this.#renderLoop.start();
 
         return this;
     }
 
-    async switchMode(mode, dimensions) {
+    /**
+     * @param {ViewerExecutionOptions} options
+     */
+    async switchMode(options) {
+        const { mode, dimensions } = options;
         const configuredMode =
             this.#modeConfigurator.getModeConfiguration(mode);
 

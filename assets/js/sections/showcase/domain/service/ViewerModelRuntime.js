@@ -51,7 +51,7 @@ export class ViewerModelRuntime {
         model.setPosition(configuration.position);
         model.handleShadows(configuration.enableShadows);
 
-        this.#scene.add(model);
+        this.#scene.add(model.instance);
     }
 
     /**

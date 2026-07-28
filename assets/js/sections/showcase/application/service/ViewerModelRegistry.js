@@ -3,8 +3,10 @@ import {ViewerModel} from "../../domain/model/ViewerModel";
 export class ViewerModelRegistry {
     /** @type {ModelRepository} */
     #modelRepository;
+
     /** @type {Map<string, ViewerModel>} */
     #models = new Map();
+
     /** @type {ViewerModel|null} */
     #activeModel = null;
 

@@ -10,20 +10,17 @@ import { getEnvironmentUrls } from "../assets/environmentRepository";
 import { getDecoderPaths } from "../assets/decoderRepository";
 
 /**
- *
- * @param container
+ * @param {HTMLCanvasElement} canvas
  *
  * @returns {Promise<RendererInstance>}
  */
-async function createRenderer(container) {
+async function createRenderer(canvas) {
     // If not supported WebGPURenderer falls back to WebGL 2 backend
     const renderer = new WebGPURenderer({
         antialias: true,
-        toneMapping: THREE.ACESFilmicToneMapping
+        canvas,
     });
     await renderer.init();
-
-    container.appendChild(renderer.domElement);
 
     return renderer;
 }
@@ -70,18 +67,31 @@ async function createTextures() {
     return { lightingTexture, backgroundTexture };
 }
 
+/**
+ * @param {PerspectiveCameraInstance} renderer
+ * @param element
+ */
+function createOrbitControls(renderer, element) {
+    console.log(element);
+    return new OrbitControls(renderer, element);
+}
 
 /**
- * @param {HTMLElement} container
+ * @param {HTMLCanvasElement} canvas
+ * @param inputElement
  *
  * @returns {Promise<ThreeAssets>}
  */
-export async function fabricate(container) {
+export async function fabricate(canvas, inputElement = null) {
     const scene =  new THREE.Scene();
-    const renderer = await createRenderer(container);
+    const renderer = await createRenderer(canvas);
     const gltfLoader = createLoader(renderer);
     const perspectiveCamera = new THREE.PerspectiveCamera();
-    const orbitControls =  new OrbitControls(perspectiveCamera, renderer.domElement);
+
+    const orbitControls = createOrbitControls(
+        perspectiveCamera,
+        inputElement ?? renderer.domElement
+    );
 
     const {
         lightingTexture,

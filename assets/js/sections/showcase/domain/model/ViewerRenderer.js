@@ -18,7 +18,7 @@ export class ViewerRenderer {
      * @param {number} pixelRatio
      */
     adjust(width, height, pixelRatio) {
-        this.#renderer.setSize(width, height);
+        this.#renderer.setSize(width, height, false);
         this.#renderer.setPixelRatio(pixelRatio);
     }
 

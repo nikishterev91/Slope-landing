@@ -1,11 +1,19 @@
 export class BrowserAnimationScheduler {
+    constructor() {
+        if (
+            'function' !== typeof globalThis.requestAnimationFrame ||
+            'function' !== typeof globalThis.cancelAnimationFrame
+        ) {
+            throw new Error('requestAnimationFrame is not available.');
+        }
+    }
     /**
      * @param {AnimationFrameCallback} callback
      *
      * @returns {number}
      */
     request(callback) {
-        return window.requestAnimationFrame(callback);
+        return globalThis.requestAnimationFrame(callback);
     }
 
     /**
@@ -14,6 +22,6 @@ export class BrowserAnimationScheduler {
      * @returns {void}
      */
     cancel(frameId) {
-        window.cancelAnimationFrame(frameId);
+        globalThis.cancelAnimationFrame(frameId);
     }
 }

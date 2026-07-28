@@ -23,6 +23,8 @@
     const showcaseBadge = document.querySelector('.showcase__badge');
     const showcaseUI = document.querySelector('.showcase__ui');
 
+    launch3d.disabled = true;
+
     if ('function' !== typeof window.initThreeJsShowcase) {
         console.error('Three.js showcase initializer was not found.');
 
@@ -33,9 +35,11 @@
     const initialMode = 'realistic';
     const promise3D = (
         async () => {
+            /** @type {ViewerBrowserController} */
             const controller3D = await window.initThreeJsShowcase(container);
-            await controller3D.initialize(initialMode, container);
-
+            await controller3D.initialize(initialMode);
+            launch3d.disabled = false;
+            // await window.initThreeJsShowcase(container)
             return controller3D;
         }
     )();
@@ -57,7 +61,7 @@
 
         try {
             launch3d.innerHTML = `<span class="showcase__btn-dot"></span>${i18n.showcase.loading}`;
-            const controller3D = await promise3D;
+            const controller3D =  await promise3D;
             await controller3D.switchMode('realistic');
 
             launch3d.innerHTML = i18n.showcase.ready;
@@ -75,6 +79,7 @@
             });
         } catch (error) {
             launch3d.disabled = false;
+            console.error(error);
         }
     });
 })();

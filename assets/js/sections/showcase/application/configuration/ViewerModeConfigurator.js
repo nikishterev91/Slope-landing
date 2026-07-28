@@ -9,10 +9,7 @@ export class ViewerModeConfigurator {
      * @param {Map<ViewerModeType, ViewerModeConfiguration>} configurations
      * @param {ViewerEnvironment} environment
      */
-    constructor(
-        configurations,
-        environment,
-    ) {
+    constructor(configurations, environment) {
         this.#configurations = configurations;
         this.#environment = environment;
     }

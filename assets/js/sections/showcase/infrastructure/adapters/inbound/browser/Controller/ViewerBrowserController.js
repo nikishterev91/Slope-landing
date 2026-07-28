@@ -1,64 +1,70 @@
 export class ViewerBrowserController {
-    /** @type {Viewer} */
-    #viewer;
+    /** @type {ViewerExecution} */
+    #execution;
+
     /** @type {BrowserViewport} */
     #viewport;
+
     /** @type {HTMLElement} */
     #container;
+
     /** @type {ResizeObserver|null} */
     #resizeObserver = null;
+
     #initialized = false;
 
     /**
-     * @param {Viewer} viewer
+     * @param {ViewerExecution} execution
      * @param {BrowserViewport} viewport
      * @param {HTMLElement} container
      */
-    constructor(viewer, viewport, container) {
-        this.#viewer = viewer;
+    constructor(execution, viewport, container) {
+        this.#execution = execution;
         this.#container = container;
         this.#viewport = viewport;
     }
 
     /**
      * @param {ViewerModeType} mode
-     * @param {HTMLElement} container
      *
      * @returns {Promise<void>}
      */
-    async initialize(mode, container) {
+    async initialize(mode) {
         if (this.#initialized) {
-            await this.switchMode(mode, container);
+            await this.switchMode(mode);
 
             return;
         }
 
-        await this.#viewer.initialize(mode, this.#viewport.dimensions);
-        this.#startObservingContainer(container);
+        await this.#execution.initialize({
+            mode: mode,
+            dimensions: this.#viewport.dimensions
+        });
+
+        this.#startObservingContainer();
 
         this.#initialized = true;
     }
 
     /**
      * @param {ViewerModeType} mode
-     * @param {HTMLElement} container
      *
      * @returns {Promise<void>}
      */
-    async switchMode(mode, container) {
+    async switchMode(mode) {
         if (!this.#initialized) {
-            await this.initialize(mode, container);
+            await this.initialize(mode);
 
             return;
         }
 
-        await this.#viewer.switchMode(mode, this.#viewport.dimensions);
+        await this.#execution.switchMode({
+            mode: mode,
+            dimensions: this.#viewport.dimensions
+        });
     }
 
-    /**
-     * @param {HTMLElement} container
-     */
-    #startObservingContainer(container) {
+    #startObservingContainer() {
         if (this.#resizeObserver) {
             return;
         }
@@ -76,10 +82,10 @@ export class ViewerBrowserController {
                     return;
                 }
 
-                this.#viewer.resize(this.#viewport.dimensions);
+                this.#execution.resize(this.#viewport.dimensions);
             }
         );
 
-        this.#resizeObserver.observe(container);
+        this.#resizeObserver.observe(this.#container);
     }
 }

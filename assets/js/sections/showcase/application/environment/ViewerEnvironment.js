@@ -1,8 +1,17 @@
 export class ViewerEnvironment {
+    /** @type {LightingTexture} */
     #lighting;
+
+    /** @type {BackgroundTexture} */
     #background;
+
+    /** @type {DirectionalLightInstance} */
     #sun;
+
+    /** @type {DirectionalLightHelperInstance} */
     #sunHelper;
+
+    /** @type {number} */
     #intensity
 
     /**
@@ -25,7 +34,6 @@ export class ViewerEnvironment {
     }
 
     /**
-     *
      * @param {SceneModeConfiguration} configuration
      */
     configure(configuration) {

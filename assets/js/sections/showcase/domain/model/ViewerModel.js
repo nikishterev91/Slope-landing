@@ -1,6 +1,7 @@
 export class ViewerModel {
     /** @type {ViewerModelInstance} */
     #model;
+
     /** @type {ModelBoundsCalculator} */
     #modelBounds;
 

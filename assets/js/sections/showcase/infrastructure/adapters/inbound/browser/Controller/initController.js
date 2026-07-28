@@ -1,5 +1,4 @@
 import { createViewerController } from '../../../../../composition/createViewerController.js';
-
 let controller3D = null;
 
 /**
