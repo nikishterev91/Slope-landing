@@ -16,6 +16,7 @@ export class ViewerRenderer {
      * @param {number} pixelRatio
      */
     adjust(width, height, pixelRatio) {
+        /* updateStyle(false) property vital for performance due to hidden multiplication */
         this.#renderer.setSize(width, height, false);
         this.#renderer.setPixelRatio(pixelRatio);
     }

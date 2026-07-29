@@ -43,10 +43,21 @@ export class ViewerEnvironment {
             configuration.sun.position.z,
         );
 
+        this.#sun.target.position.set(
+            configuration.sun.target.position.x,
+            configuration.sun.target.position.y,
+            configuration.sun.target.position.z,
+        );
+
         this.#configureSunShadows(configuration.sun);
 
         this.#sunHelper.size = configuration.sunHelper.size;
         this.#intensity = configuration.environmentIntensity
+
+        this.#sun.target.updateMatrixWorld();
+        this.#sunHelper.update();
+
+
     }
 
     /**

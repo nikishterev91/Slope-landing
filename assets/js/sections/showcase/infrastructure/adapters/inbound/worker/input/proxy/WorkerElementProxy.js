@@ -1,6 +1,7 @@
 let nextProxyId = 0;
 
-/* Represent a browser DOM element to the worker
+/*
+   Represent a browser DOM element to the worker
    and forwards input/size information (running on the main thread)
 */
 export class WorkerElementProxy {

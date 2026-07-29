@@ -69,7 +69,7 @@ async function createTextures() {
 
 /**
  * @param {PerspectiveCameraInstance} renderer
- * @param element
+ * @param {HTMLElement|WorkerElementProxyReceiver} element
  */
 function createOrbitControls(renderer, element) {
     return new OrbitControls(renderer, element);

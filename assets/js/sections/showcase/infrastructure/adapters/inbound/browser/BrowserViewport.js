@@ -12,19 +12,26 @@ export class BrowserViewport {
     }
 
     /**
+     * Manual calculation so Three.js does not perform hidden multiplication internally,
+     * limiting maximum drawer buffer size (HD-DPI)
+     *
      * @returns {ViewportDimensions}
      */
     get dimensions() {
-        const width = this.#container.clientWidth;
-        const height = this.#container.clientHeight;
-        const aspectRatio = width / height;
-        const pixelRatio = Math.min(window.devicePixelRatio, 2);
+        const displayWidth = this.#container.clientWidth;
+        const displayHeight = this.#container.clientHeight;
+
+        const pixelRatio = Math.min(window.devicePixelRatio ?? 1, 2);
+
+        const width = Math.floor(displayWidth * pixelRatio);
+
+        const height = Math.floor(displayHeight * pixelRatio);
 
         return {
-            width: width,
-            height: height,
-            aspectRatio: aspectRatio,
-            pixelRatio: pixelRatio,
-        }
+            width,
+            height,
+            aspectRatio: displayWidth / displayHeight,
+            pixelRatio,
+        };
     }
 }

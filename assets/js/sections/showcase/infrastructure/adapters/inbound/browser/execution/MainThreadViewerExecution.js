@@ -10,7 +10,7 @@ export class MainThreadViewerExecution  {
     }
 
     /**
-     * Used by BrowserController when worker and offscreen canvas are not supported by the client browser
+     * Used by BrowserController when worker and offscreen canvas are not supported by the client's browser
      *
      * @param {ViewerExecutionOptions} options
      *

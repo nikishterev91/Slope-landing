@@ -1,4 +1,4 @@
-import { WorkerProxyManager } from "./input/WorkerProxyManager";
+import { WorkerProxyManager } from "./input/proxy/WorkerProxyManager";
 import { createViewer } from "../../../../composition/createViewer";
 
 const proxyManager = new WorkerProxyManager();
