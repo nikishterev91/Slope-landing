@@ -10,6 +10,8 @@ export class MainThreadViewerExecution  {
     }
 
     /**
+     * Used from BrowserController when worker and offscreen canvas are not supported by the client browser
+     *
      * @param {ViewerExecutionOptions} options
      *
      * @returns {Promise<void>}
@@ -19,6 +21,8 @@ export class MainThreadViewerExecution  {
     }
 
     /**
+     * Used from BrowserController when worker and offscreen canvas are not supported by the client browser
+     *
      * @param {ViewerExecutionOptions} options
      *
      * @returns {Promise<void>}

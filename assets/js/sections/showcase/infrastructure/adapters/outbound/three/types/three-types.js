@@ -12,7 +12,6 @@
 
 /**
  * @typedef {import('three').DirectionalLightHelper} DirectionalLightHelperInstance
- * @property {number} size
  */
 
 /**
@@ -67,11 +66,4 @@
  * @typedef {Object} DecoderPaths
  * @property {string} dracoDecoderPath
  * @property {string} basisTranscoderPath
- */
-
-/**
- * @typedef {Object} SerializedError
- *
- * @property {string} error
- * @property {string|undefined} stack
  */

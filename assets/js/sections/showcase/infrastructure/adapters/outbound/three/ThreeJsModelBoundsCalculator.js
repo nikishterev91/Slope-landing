@@ -2,6 +2,8 @@ import * as THREE from 'three';
 
 export class ThreeJsModelBoundsCalculator {
     /**
+     * Used In ViewerModel -> BoundsCalculator
+     *
      * @param {ViewerModelInstance} model
      *
      * @returns {ModelBounds}

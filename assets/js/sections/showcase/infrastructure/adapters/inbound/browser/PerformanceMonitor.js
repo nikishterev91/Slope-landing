@@ -82,9 +82,4 @@ export class ViewerPerformanceMonitor {
 
         this.#renderer.info.reset();
     }
-
-    dispose() {
-        this.#stats.dom.remove();
-        this.#details.remove();
-    }
 }

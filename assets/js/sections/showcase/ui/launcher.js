@@ -51,17 +51,6 @@
         }
     })();
 
-
-    // viewerPromise
-    //     .then(() => {
-    //         launch3d.innerHTML = i18n.showcase.ready;
-    //         launch3d.disabled = false;
-    //     }).catch((error) => {
-    //         console.error('Failed to preload the Three.js showcase:', error);
-    //         launch3d.disabled = false;
-    //         launch3d.textContent = 'Try again';
-    //     });
-
     launch3d.addEventListener('click', async () => {
         launch3d.disabled = true;
         launch3d.innerHTML = ` <span class="showcase__btn-dot"></span>${i18n.showcase.loading}`;

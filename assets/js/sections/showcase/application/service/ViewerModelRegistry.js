@@ -55,6 +55,7 @@ export class ViewerModelRegistry {
 
     /**
      * @param {ViewerModeType} mode
+     *
      * @returns {boolean}
      */
     has(mode) {

@@ -20,14 +20,12 @@ export class WorkerElementProxy {
      */
     constructor(element, worker, eventHandlers) {
         this.id = ++nextProxyId;
-        console.log(this.id);
 
         this.#element = element;
         this.#worker = worker;
         this.#abortController = new AbortController();
 
         this.#element.style.touchAction = 'none';
-
 
         this.#worker.postMessage({
             type: 'make-proxy',
@@ -48,14 +46,7 @@ export class WorkerElementProxy {
                     handler(event, sendEvent);
                 },
                 {
-                    // signal: this.#abortController.signal,
-                    // passive:
-                    //     'wheel'!== eventName  &&
-                    //     'pointerdown'!== eventName &&
-                    //     'pointermove' !==  eventName,
-
                     signal: this.#abortController.signal,
-                    // passive: 'contextmenu' !== eventName
                     passive: false
                 }
             );
@@ -78,9 +69,5 @@ export class WorkerElementProxy {
                 height: this.#element.clientHeight
             }
         })
-    }
-
-    dispose() {
-        this.#abortController.abort();
     }
 }

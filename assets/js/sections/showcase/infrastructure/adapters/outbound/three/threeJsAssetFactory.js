@@ -72,13 +72,8 @@ async function createTextures() {
  * @param element
  */
 function createOrbitControls(renderer, element) {
-    console.log(element);
-    const controls =  new OrbitControls(renderer, element);
+    return new OrbitControls(renderer, element);
 
-    console.log(controls);
-    console.log(controls.enabled);
-
-    return controls;
 }
 
 /**

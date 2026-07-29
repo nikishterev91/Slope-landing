@@ -2,14 +2,12 @@ import { EventDispatcher } from 'three'
 
 function noop() {}
 
+/* Orbit Controls fictional DOM Element in Web Worker */
 export class WorkerElementProxyReceiver extends EventDispatcher {
     left = 0;
     top = 0;
     width = 1;
     height = 1;
-
-    #captured = new Set();
-
 
     style = {
         touchAction: 'none',
@@ -17,6 +15,10 @@ export class WorkerElementProxyReceiver extends EventDispatcher {
 
     ownerDocument = this;
     documentElement = this;
+
+    constructor() {
+        super();
+    }
 
     /**
      * OrbitControls reads these as properties.
@@ -59,10 +61,6 @@ export class WorkerElementProxyReceiver extends EventDispatcher {
         data.stopPropagation = noop;
         data.stopImmediatePropagation = noop;
 
-        console.log(
-            data.type,
-            this._listeners
-        );
         this.dispatchEvent(data);
     }
 

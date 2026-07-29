@@ -1,4 +1,5 @@
 import { createViewerController } from '../../../../../composition/createViewerController.js';
+
 let controller3D = null;
 
 /**
@@ -17,5 +18,3 @@ window.initThreeJsShowcase = async function (container) {
 
     return controller3D;
 };
-
-

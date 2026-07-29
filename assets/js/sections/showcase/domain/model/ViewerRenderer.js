@@ -1,7 +1,6 @@
 export class ViewerRenderer {
     /** @type {RendererInstance} */
     #renderer;
-    // #isWebGPU;
 
     /**
      *
@@ -9,7 +8,6 @@ export class ViewerRenderer {
      */
     constructor(renderer) {
         this.#renderer = renderer;
-        // this.#isWebGPU = renderer.isWebGPURenderer;
     }
 
     /**

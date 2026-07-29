@@ -7,27 +7,19 @@ const proxyManager = new WorkerProxyManager();
 let viewer = null;
 
 async function start(data) {
-    console.log('START BEGIN');
-
     const proxy = proxyManager.getProxy(data.canvasId);
 
     /*
     * OrbitControls can use the same proxy as both the event target and ownerDocument.
     */
     proxy.ownerDocument = proxy;
-    self.document = {};
+    // self.document = {};
 
     viewer = await createViewer({
         canvas: data.canvas,
         controlsElement: proxy,
     });
 
-    console.log('VIEWER CREATED');
-    console.log('VIEWER INITIALIZED');
-
-    console.log(viewer);
-
-    console.log(data);
     await viewer.initialize(data.options);
 }
 
