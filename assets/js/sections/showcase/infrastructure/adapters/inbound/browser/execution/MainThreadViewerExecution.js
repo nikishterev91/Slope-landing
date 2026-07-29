@@ -10,7 +10,7 @@ export class MainThreadViewerExecution  {
     }
 
     /**
-     * Used from BrowserController when worker and offscreen canvas are not supported by the client browser
+     * Used by BrowserController when worker and offscreen canvas are not supported by the client browser
      *
      * @param {ViewerExecutionOptions} options
      *
@@ -21,7 +21,7 @@ export class MainThreadViewerExecution  {
     }
 
     /**
-     * Used from BrowserController when worker and offscreen canvas are not supported by the client browser
+     * Used by BrowserController when worker and offscreen canvas are not supported by the client's browser
      *
      * @param {ViewerExecutionOptions} options
      *
@@ -32,6 +32,8 @@ export class MainThreadViewerExecution  {
     }
 
     /**
+     * Used by BrowserController when worker and offscreen canvas are not supported by the client's browser
+     *
      * @param {ViewportDimensions} dimensions
      */
     resize(dimensions) {

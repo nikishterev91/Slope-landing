@@ -1,6 +1,7 @@
 import { WorkerViewerExecution} from '../infrastructure/adapters/inbound/browser/execution/WorkerViewerExecution.js';
 import { WorkerElementProxy } from '../infrastructure/adapters/inbound/worker/input/WorkerElementProxy.js';
 import { eventHandlers } from '../infrastructure/adapters/inbound/worker/input/eventHandlers.js';
+import {WorkerMessenger} from "../infrastructure/adapters/inbound/worker/input/WorkerMessanger";
 
 /**
  * @param {HTMLCanvasElement} canvas
@@ -19,7 +20,9 @@ export function createWorkerViewerExecution(canvas) {
             }
         );
 
-    const elementProxy = new WorkerElementProxy(canvas, worker, eventHandlers);
+    const messenger = new WorkerMessenger(worker);
 
-    return new WorkerViewerExecution(worker, canvas, elementProxy);
+    const elementProxy = new WorkerElementProxy(canvas, messenger, eventHandlers);
+
+    return new WorkerViewerExecution(canvas, elementProxy, messenger);
 }

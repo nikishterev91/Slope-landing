@@ -12,7 +12,7 @@ async function start(data) {
     /*
     * OrbitControls can use the same proxy as both the event target and ownerDocument.
     */
-    proxy.ownerDocument = proxy;
+    proxy.ownerDocument = proxy; // THREE HACK for OrbitControls (Official Docs)
     // self.document = {};
 
     viewer = await createViewer({

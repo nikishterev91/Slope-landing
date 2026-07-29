@@ -7,7 +7,7 @@ import { createViewer } from "./createViewer";
  * @returns {Promise<ViewerExecution>}
  */
 export async function createMainThreadViewerExecution(canvas) {
-    const viewer =  await createViewer(canvas);
+    const viewer =  await createViewer( { canvas } );
 
     return new MainThreadViewerExecution(viewer);
 }

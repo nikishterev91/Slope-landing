@@ -42,12 +42,7 @@
 
             return controller3D;
         } catch (error) {
-            console.error(
-                'Failed to initialize 3D viewer:',
-                error
-            );
-
-            throw error;
+            console.error('Failed to initialize 3D viewer:', error);
         }
     })();
 
