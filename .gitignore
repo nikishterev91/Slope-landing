@@ -27,3 +27,10 @@ phpstan.neon
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
 ###< friendsofphp/php-cs-fixer ###
+/assets/models/onlyHousesGlb.glb
+/assets/exr/
+/assets/hdri/
+/public/images/
+/public/models/
+/assets/models/onlyHousesGlb.glb
+/assets/models/terrainAndHousesCompressedInstansiatedCompressed4kResolution.glb
